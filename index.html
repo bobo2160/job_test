@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9EC">
+  <meta name="description" content="12 道日常单选题，基于霍兰德职业兴趣理论，测一测你会对哪些职业方向感兴趣、更容易喜欢和投入。手机端职业兴趣小测试，不登录、不保存答案。">
+  <title>测一测你会喜欢什么职业</title>
+  <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&display=swap">
+  <style>
+    :root{--paper: #FFF9EC; --paper-2: #F5EEDF; --white: #FFFEFB; --ink: #17224D; --ink-80: rgba(23, 34, 77, 0.82); --muted: #5E6788; --blue: #3B57F2; --blue-deep: #2A44D8; --blue-soft: #E5EAFF; --coral: #FF6444; --coral-deep: #D94626; --coral-soft: #FFE6DC; --sun: #FFD044; --sun-soft: #FFF2C4; --mint: #4AD6B0; --mint-soft: #DDF8EF; --lilac: #C7B2FF; --lilac-soft: #EEE7FF; --pink: #FFA8C7; --pink-soft: #FFE9F2; --border: 2px solid var(--ink); --shadow: 4px 4px 0 var(--ink); --font-display: 'ZCOOL KuaiLe', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; --font-body: 'PingFang SC', 'Hiragino Sans GB', 'HarmonyOS Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; --safe-bottom: env(safe-area-inset-bottom, 0px)}
+    *, *::before, *::after{box-sizing: border-box}
+    html{-webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth}
+    body{margin: 0; min-width: 320px; background-color: #DCE5FF; color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility}
+    body::before{content: ''; position: fixed; inset: 0; z-index: -2; background-color: #DCE5FF; background-image: radial-gradient(rgba(23, 34, 77, 0.13) 1.2px, transparent 1.3px); background-size: 22px 22px; pointer-events: none}
+    button{font: inherit; color: inherit; margin: 0}
+    a{color: inherit}
+    p, h1, h2, h3, h4, ul, ol, figure{margin: 0}
+    ul, ol{padding: 0; list-style: none}
+    svg{display: block}
+    .spark-svg{width: 1em; height: 1em; fill: currentColor; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round}
+    .ico{width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round}
+    .desk-poster{display: none}
+    @media (min-width: 1280px){.desk-poster{display: block; position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none}
+    .desk-word{position: absolute; display: flex; flex-direction: column; font-family: var(--font-display); font-size: clamp(64px, 6.2vw, 108px); font-weight: 400; line-height: 0.92; letter-spacing: 0.01em}
+    .desk-word--left{left: 3.2vw; top: 12vh; color: var(--blue); transform: rotate(-6deg); text-shadow: 5px 5px 0 rgba(23, 34, 77, 0.16)}
+    .desk-word--right{right: 3.4vw; bottom: 13vh; color: var(--coral); text-align: right; transform: rotate(4deg); text-shadow: 5px 5px 0 rgba(23, 34, 77, 0.16)}
+    .desk-star{position: absolute; fill: currentColor; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round}
+    .desk-star--1{width: 82px; height: 82px; left: 29vw; top: 9vh; color: var(--sun); transform: rotate(14deg)}
+    .desk-star--2{width: 62px; height: 62px; right: 29vw; bottom: 10vh; color: var(--mint); transform: rotate(-10deg)}
+    .desk-tag{position: absolute; left: 4.4vw; bottom: 10vh; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); box-shadow: 4px 4px 0 var(--ink); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; transform: rotate(-3deg)}
+    }
+    .app{position: relative; z-index: 1; width: 100%; max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; background: var(--paper)}
+    @media (min-width: 720px){body{padding: 24px 0}
+    .app{min-height: calc(100vh - 48px); min-height: calc(100dvh - 48px); border: 2px solid var(--ink); border-radius: 34px; box-shadow: 10px 10px 0 var(--ink); overflow: clip}
+    }
+    .screen{position: relative; min-height: inherit}
+    .screen--welcome, .screen--result{padding-bottom: 26px}
+    .screen--quiz{display: flex; flex-direction: column}
+    .topbar{display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 20px 8px}
+    .brand{display: inline-flex; align-items: center; gap: 8px; min-width: 0}
+    .brand-mark{flex: 0 0 31px; width: 31px; height: 31px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 10px; background: var(--blue); color: var(--sun); box-shadow: 2px 2px 0 var(--ink); transform: rotate(-4deg)}
+    .brand-mark .spark-svg{width: 17px; height: 17px}
+    .brand-name{font-family: var(--font-display); font-size: 17px; line-height: 1.2; letter-spacing: 0.02em; white-space: nowrap}
+    .brand--small .brand-mark{flex-basis: 28px; width: 28px; height: 28px; border-radius: 9px}
+    .brand--small .brand-name{font-size: 15.5px}
+    .top-tag{flex: 0 0 auto; padding: 5px 9px; border: 1.6px solid var(--ink); border-radius: 999px; background: var(--sun); box-shadow: 1.5px 1.5px 0 var(--ink); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; line-height: 1.4; white-space: nowrap}
+    .text-btn{flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 1.6px solid var(--ink); border-radius: 999px; background: var(--white); box-shadow: 1.5px 1.5px 0 var(--ink); font-size: 12px; font-weight: 800; line-height: 1.4; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease, box-shadow 0.12s ease}
+    .text-btn .ico{width: 14px; height: 14px}
+    .text-btn:active{transform: translate(1.5px, 1.5px); box-shadow: none}
+    .eyebrow{display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; line-height: 1.5; letter-spacing: 0.1em; color: var(--muted)}
+    .eyebrow-dot{flex: 0 0 8px; width: 8px; height: 8px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--coral)}
+    .btn{-webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 12px 18px; border: var(--border); border-radius: 18px; font-family: var(--font-body); font-size: 16px; font-weight: 800; line-height: 1.2; letter-spacing: 0.01em; text-align: center; text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.16s ease}
+    .btn .ico{flex: 0 0 auto; width: 19px; height: 19px}
+    .btn-primary{background: var(--blue); color: #FFFFFF; box-shadow: 4px 4px 0 var(--ink)}
+    .btn-ghost{background: var(--white); color: var(--ink); box-shadow: 3px 3px 0 var(--ink)}
+    .btn:active:not(:disabled){transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink)}
+    .btn:disabled{opacity: 0.42; cursor: not-allowed; border-color: rgba(23, 34, 77, 0.4); box-shadow: 2px 2px 0 rgba(23, 34, 77, 0.22)}
+    .btn-block{width: 100%}
+    .btn:focus-visible, .option:focus-visible, .text-btn:focus-visible, .tier-jump a:focus-visible{outline: 3px solid var(--coral-deep); outline-offset: 3px}
+    @media (hover: hover){.btn-primary:hover{background: var(--blue-deep)}
+    .btn-ghost:hover{background: var(--sun-soft)}
+    .text-btn:hover{background: var(--sun-soft)}
+    }
+    .welcome-body{padding: 8px 20px 0}
+    .hero-title{position: relative; display: flex; flex-direction: column; align-items: flex-start; margin-top: 9px; font-family: var(--font-display); font-weight: 400; line-height: 1.02; letter-spacing: 0.01em; color: var(--ink)}
+    .t-line{display: block; white-space: nowrap}
+    .t-small{margin-left: 2px; margin-bottom: 2px; font-size: clamp(29px, 8.6vw, 37px); line-height: 1.15; letter-spacing: 0.08em; color: var(--blue)}
+    .t-big{font-size: clamp(47px, 14vw, 65px)}
+    .mark{display: inline-block; margin: 0 0.04em; padding: 0 0.07em 0 0.04em; border: 2px solid var(--ink); border-radius: 13px; background: var(--coral); box-shadow: 4px 4px 0 var(--ink); color: var(--ink); line-height: 0.96; transform: rotate(-2.2deg)}
+    .q-mark{color: var(--blue)}
+    .hero-spark{position: absolute; top: 26px; right: 2px; width: 54px; height: 54px; color: var(--sun); fill: currentColor; stroke: var(--ink); stroke-width: 1.9; stroke-linejoin: round; transform: rotate(8deg); filter: drop-shadow(2.5px 2.5px 0 var(--ink))}
+    .lead{max-width: 34em; margin-top: 14px; font-size: 15.5px; font-weight: 500; line-height: 1.75; color: var(--ink-80); text-wrap: pretty}
+    .facts{display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px}
+    .facts li{display: inline-flex; align-items: center; padding: 5px 10px; border: 1.6px solid var(--ink); border-radius: 999px; box-shadow: 2px 2px 0 rgba(23, 34, 77, 0.9); font-size: 12px; font-weight: 800; line-height: 1.45; white-space: nowrap}
+    .facts li:nth-child(1){background: var(--sun-soft)}
+    .facts li:nth-child(2){background: var(--pink-soft)}
+    .facts li:nth-child(3){background: var(--mint-soft)}
+    .signal-wrap{position: relative; margin: 21px 2px 6px}
+    .signal-card{position: relative; padding: 16px 15px 13px; border: var(--border); border-radius: 24px; background: var(--white); box-shadow: 5px 5px 0 var(--ink); transform: rotate(-1.1deg)}
+    .signal-tape{position: absolute; top: -11px; left: 50%; width: 86px; height: 21px; border: 1.6px solid var(--ink); border-radius: 4px; background-color: var(--pink); background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0 7px, rgba(255, 255, 255, 0) 7px 14px); transform: translateX(-50%) rotate(2deg)}
+    .signal-head{display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; padding-bottom: 8px; border-bottom: 1.8px dashed rgba(23, 34, 77, 0.22)}
+    .signal-title{font-family: var(--font-display); font-size: 19px; line-height: 1.3; letter-spacing: 0.02em; white-space: nowrap}
+    .signal-flow{flex: 0 0 auto; padding: 3px 8px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--blue-soft); color: var(--blue-deep); font-family: var(--font-display); font-size: 13px; line-height: 1.35; white-space: nowrap}
+    .axis-preview{display: grid; gap: 2px}
+    .axis-preview li{display: flex; align-items: center; gap: 10px; padding: 5px 0}
+    .axis-swatch{flex: 0 0 50px; width: 50px; height: 34px; display: flex; align-items: center; justify-content: center; gap: 1px; border: 1.8px solid var(--ink); border-radius: 11px; background: var(--c); box-shadow: 1.5px 1.5px 0 var(--ink); color: var(--ci); font-family: var(--font-display); font-size: 17px; line-height: 1}
+    .axis-swatch i{font-style: normal; font-size: 11px; opacity: 0.55}
+    .axis-text{display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px; min-width: 0}
+    .axis-text b{font-size: 14px; font-weight: 800; line-height: 1.5; white-space: nowrap}
+    .axis-text small{font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--muted); white-space: nowrap}
+    .signal-foot{display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; margin-top: 7px; padding-top: 9px; border-top: 1.8px dashed rgba(23, 34, 77, 0.22); font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--ink-80)}
+    .signal-foot em{font-style: normal; font-weight: 800; color: var(--coral-deep)}
+    .btn-start{width: 100%; margin-top: 19px}
+    .privacy-note{display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--muted); text-align: center}
+    .privacy-note .ico{flex: 0 0 13px; width: 13px; height: 13px}
+    .scope-note{display: flex; gap: 10px; margin-top: 18px; padding: 13px 14px; border: 1.6px solid rgba(23, 34, 77, 0.22); border-radius: 18px; background: var(--white)}
+    .scope-mark{flex: 0 0 27px; width: 27px; height: 27px; display: grid; place-items: center; border: 1.6px solid var(--ink); border-radius: 9px; background: var(--sun); color: var(--ink); transform: rotate(-5deg)}
+    .scope-mark .spark-svg{width: 15px; height: 15px}
+    .scope-note p{font-size: 12.5px; line-height: 1.72; color: var(--ink-80); text-wrap: pretty}
+    .scope-note strong{font-weight: 800; color: var(--ink)}
+    .quiz-top{display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px 6px}
+    .quiz-progress{padding: 7px 20px 0}
+    .quiz-meta{display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px}
+    .q-index{display: flex; align-items: baseline; gap: 4px; font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: 0.02em; color: var(--muted)}
+    .q-index b{font-family: var(--font-display); font-size: 21px; font-weight: 400; line-height: 1; letter-spacing: 0.03em; color: var(--ink)}
+    .dim-chip{display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border: 1.6px solid var(--ink); border-radius: 999px; background: var(--c-soft); font-size: 12px; font-weight: 800; line-height: 1.5; white-space: nowrap}
+    .dim-chip::before{content: ''; width: 8px; height: 8px; border: 1.4px solid var(--ink); border-radius: 50%; background: var(--c)}
+    .segments{display: flex; align-items: center; gap: 5px}
+    .seg{flex: 1; height: 8px; border: 1.5px solid rgba(23, 34, 77, 0.5); border-radius: 999px; background: var(--white); transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease}
+    .seg.is-done{border-color: var(--ink); background: var(--c)}
+    .seg.is-current{border-color: var(--ink); background: var(--c-soft); transform: scaleY(1.4)}
+    .seg.is-current.is-done{background: var(--c)}
+    .quiz-body{flex: 1; padding: 22px 20px 8px}
+    .question-card{padding: 20px 18px 18px; border: var(--border); border-radius: 28px; background: var(--white); box-shadow: 6px 6px 0 var(--ink); animation: cardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both}
+    @keyframes cardIn{from{opacity: 0; transform: translateY(12px) rotate(0.4deg)}
+    to{opacity: 1; transform: none}
+    }
+    .q-kicker{display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; line-height: 1.5; letter-spacing: 0.04em; color: var(--ink-80)}
+    .q-kicker .dot{flex: 0 0 10px; width: 10px; height: 10px; border: 1.6px solid var(--ink); border-radius: 50%; background: var(--c)}
+    .q-kicker .q-sep{width: 3px; height: 3px; border-radius: 50%; background: var(--muted); opacity: 0.7}
+    .q-kicker .q-hint{font-weight: 600; letter-spacing: 0; color: var(--muted)}
+    .q-title{margin-top: 11px; font-size: clamp(22px, 6.4vw, 26px); font-weight: 800; line-height: 1.5; letter-spacing: 0.005em; color: var(--ink); text-wrap: pretty}
+    .q-title:focus{outline: none}
+    .options{display: flex; flex-direction: column; gap: 12px; margin-top: 19px}
+    .option{position: relative; width: 100%; display: flex; align-items: flex-start; gap: 11px; padding: 14px 12px 14px 13px; border: var(--border); border-radius: 19px; background: var(--white); box-shadow: 0 3px 0 rgba(23, 34, 77, 0.2); color: var(--ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease}
+    .option:active{transform: translateY(2px); box-shadow: 0 1px 0 rgba(23, 34, 77, 0.2)}
+    .option.is-selected{background: var(--c-soft); box-shadow: 4px 4px 0 var(--ink); transform: translate(-1px, -1px)}
+    .opt-letter{flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border: 1.8px solid var(--ink); border-radius: 11px; background: var(--c-soft); color: var(--ink); font-family: var(--font-display); font-size: 17px; line-height: 1; transition: background-color 0.16s ease, color 0.16s ease, transform 0.2s ease}
+    .option.is-selected .opt-letter{background: var(--c); color: var(--c-ink); transform: rotate(-4deg)}
+    .opt-text{flex: 1; min-width: 0; padding-top: 1px; font-size: 16px; font-weight: 500; line-height: 1.62; text-wrap: pretty}
+    .opt-check{flex: 0 0 23px; width: 23px; height: 23px; display: grid; place-items: center; margin-top: 3px; border-radius: 50%; background: var(--ink); color: #FFFFFF; opacity: 0; transform: scale(0.55) rotate(-30deg); transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1)}
+    .opt-check .ico{width: 13px; height: 13px; stroke-width: 2.6}
+    .option.is-selected .opt-check{opacity: 1; transform: scale(1) rotate(0deg)}
+    @media (hover: hover){.option:hover{background: #FFFDF7; transform: translateY(-1px)}
+    .option.is-selected:hover{background: var(--c-soft)}
+    }
+    .quiz-tip{display: flex; align-items: flex-start; justify-content: center; gap: 6px; margin: 17px 8px 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); text-align: center; text-wrap: pretty}
+    .quiz-tip .spark-svg{flex: 0 0 14px; width: 14px; height: 14px; margin-top: 3px; color: var(--coral-deep)}
+    .quiz-footer{position: sticky; bottom: 0; z-index: 20; display: flex; gap: 10px; margin-top: auto; padding: 22px 20px calc(16px + var(--safe-bottom)); background: linear-gradient(to bottom, rgba(255, 249, 236, 0) 0%, var(--paper) 26%, var(--paper) 100%)}
+    .btn-prev{flex: 0 0 34%; padding-right: 12px; padding-left: 12px}
+    .btn-next{flex: 1}
+    .topbar--result{padding-bottom: 10px}
+    .result-body{padding: 4px 20px 0}
+    .result-intro{margin-bottom: 15px}
+    .result-intro .eyebrow{color: var(--blue-deep); letter-spacing: 0.08em}
+    .result-intro .eyebrow-dot{background: var(--sun)}
+    .result-lead{margin-top: 6px; font-size: 15.5px; font-weight: 700; line-height: 1.65; color: var(--ink); text-wrap: pretty}
+    .result-card{overflow: hidden; border: var(--border); border-radius: 28px; background: var(--white); box-shadow: 6px 6px 0 var(--ink); animation: resultIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both}
+    @keyframes resultIn{from{opacity: 0; transform: translateY(18px) rotate(-0.8deg) scale(0.98)}
+    to{opacity: 1; transform: none}
+    }
+    .theme-nt{--hero-bg: var(--blue); --hero-ink: #FFFFFF; --hero-accent: var(--sun); --hero-chip: rgba(255, 255, 255, 0.16); --hero-chip-border: rgba(255, 255, 255, 0.44); --hero-line: rgba(255, 255, 255, 0.34)}
+    .theme-nf{--hero-bg: var(--coral); --hero-ink: var(--ink); --hero-accent: #FFFFFF; --hero-chip: rgba(255, 255, 255, 0.34); --hero-chip-border: rgba(23, 34, 77, 0.36); --hero-line: rgba(23, 34, 77, 0.28)}
+    .theme-sj{--hero-bg: var(--mint); --hero-ink: var(--ink); --hero-accent: #FFFFFF; --hero-chip: rgba(255, 255, 255, 0.42); --hero-chip-border: rgba(23, 34, 77, 0.32); --hero-line: rgba(23, 34, 77, 0.26)}
+    .theme-sp{--hero-bg: var(--sun); --hero-ink: var(--ink); --hero-accent: var(--coral); --hero-chip: rgba(255, 255, 255, 0.44); --hero-chip-border: rgba(23, 34, 77, 0.32); --hero-line: rgba(23, 34, 77, 0.26)}
+    .result-cover{position: relative; overflow: hidden; padding: 16px 18px 18px; border-bottom: var(--border); background-color: var(--hero-bg); color: var(--hero-ink)}
+    .result-cover::before{content: ''; position: absolute; top: -98px; right: -84px; width: 208px; height: 208px; border: 2px solid var(--hero-line); border-radius: 50%; pointer-events: none}
+    .cover-top{position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; font-weight: 800; line-height: 1.5; letter-spacing: 0.12em}
+    .cover-kicker{display: inline-flex; align-items: center; gap: 6px; white-space: nowrap}
+    .cover-kicker::before{content: ''; width: 8px; height: 8px; border: 1.5px solid currentColor; border-radius: 50%; background: var(--hero-accent)}
+    .cover-no{flex: 0 0 auto; padding: 3px 8px; border: 1.5px solid var(--hero-chip-border); border-radius: 999px; background: var(--hero-chip); font-family: var(--font-display); font-size: 12px; font-weight: 400; line-height: 1.35; letter-spacing: 0.07em; white-space: nowrap}
+    .cover-main{position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 9px}
+    .cover-id{min-width: 0}
+    .type-code{font-family: var(--font-display); font-size: clamp(64px, 19vw, 86px); font-weight: 400; line-height: 0.92; letter-spacing: 0.025em; color: var(--hero-ink); text-shadow: 3px 3px 0 rgba(23, 34, 77, 0.22)}
+    .type-name{margin-top: 4px; font-size: clamp(23px, 6.8vw, 28px); font-weight: 800; line-height: 1.3; letter-spacing: 0.01em}
+    .cover-stamp{flex: 0 0 auto; width: 66px; height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; margin-bottom: 4px; border: 2px solid var(--hero-ink); border-radius: 50%; background: var(--hero-accent); box-shadow: 2.5px 2.5px 0 var(--hero-ink); color: var(--ink); animation: stampIn 0.55s 0.12s cubic-bezier(0.34, 1.56, 0.64, 1) both}
+    @keyframes stampIn{from{opacity: 0; transform: scale(0.5) rotate(-16deg)}
+    to{opacity: 1; transform: scale(1) rotate(7deg)}
+    }
+    .cover-stamp .spark-svg{width: 22px; height: 22px}
+    .cover-stamp span{font-family: var(--font-display); font-size: 8px; line-height: 1.2; letter-spacing: 0.08em; text-align: center}
+    .type-tagline{position: relative; z-index: 1; max-width: 96%; margin-top: 12px; padding-top: 11px; border-top: 1.8px dashed var(--hero-line); font-size: 14.5px; font-weight: 600; line-height: 1.72; text-wrap: pretty}
+    .result-paper{padding: 14px 14px 15px; background: var(--white)}
+    .axis-list{display: flex; flex-direction: column; gap: 8px}
+    .axis-row{display: flex; align-items: flex-start; gap: 10px; padding: 11px 10px 11px 10px; border: 1.5px solid rgba(23, 34, 77, 0.12); border-radius: 17px; background: var(--tint)}
+    .axis-badge{flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border: 1.8px solid var(--ink); border-radius: 12px; background: var(--c); box-shadow: 1.5px 1.5px 0 var(--ink); color: var(--ci); font-family: var(--font-display); font-size: 20px; line-height: 1; transform: rotate(-2deg)}
+    .axis-copy{flex: 1; min-width: 0}
+    .axis-top{display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px}
+    .axis-label{font-size: 13.5px; font-weight: 800; line-height: 1.5; white-space: nowrap}
+    .axis-pole{font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--muted); white-space: nowrap}
+    .axis-count{margin-left: auto; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.68); font-size: 10.5px; font-weight: 700; line-height: 1.6; color: var(--muted); white-space: nowrap}
+    .axis-row p{margin-top: 3px; font-size: 13.2px; line-height: 1.68; color: var(--ink-80); text-wrap: pretty}
+    .reading-note{position: relative; margin: 21px 2px 0; padding: 15px 15px 14px; border: 1.8px solid var(--ink); border-radius: 18px; background: var(--sun-soft); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-0.5deg)}
+    .reading-note::before{content: ''; position: absolute; top: -9px; left: 24px; width: 54px; height: 16px; border: 1.4px solid rgba(23, 34, 77, 0.35); border-radius: 3px; background: rgba(255, 255, 255, 0.62); transform: rotate(-4deg)}
+    .reading-note p{font-size: 12.8px; line-height: 1.75; color: var(--ink-80); text-wrap: pretty}
+    .reading-note b{display: block; margin-bottom: 2px; font-size: 14px; font-weight: 800; line-height: 1.5; color: var(--ink)}
+    .career-section{margin-top: 33px}
+    .career-head .eyebrow{color: var(--coral-deep); letter-spacing: 0.08em}
+    .career-head h2{margin-top: 7px; font-family: var(--font-display); font-size: clamp(24px, 7vw, 32px); font-weight: 400; line-height: 1.24; letter-spacing: 0.01em; color: var(--ink); text-wrap: balance}
+    .career-head > p:last-child{margin-top: 10px; font-size: 14px; font-weight: 500; line-height: 1.75; color: var(--ink-80); text-wrap: pretty}
+    .tier-jump{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 16px}
+    .tier-jump a{display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 3px; border: 1.6px solid var(--ink); border-radius: 13px; box-shadow: 2px 2px 0 var(--ink); font-size: 12px; font-weight: 800; line-height: 1.5; text-decoration: none; white-space: nowrap; transition: transform 0.12s ease, box-shadow 0.12s ease}
+    .tier-jump a b{font-family: var(--font-display); font-size: 12px; font-weight: 400; opacity: 0.65}
+    .tier-jump a span{display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font-size: 10px; line-height: 1}
+    .tier-jump a:active{transform: translate(2px, 2px); box-shadow: none}
+    .tier-jump .jump-top{background: var(--coral-soft)}
+    .tier-jump .jump-mid{background: var(--sun-soft)}
+    .tier-jump .jump-low{background: var(--lilac-soft)}
+    .tier{margin-top: 26px; scroll-margin-top: 16px}
+    .tier--top{--tier-bg: var(--coral); --tier-soft: var(--coral-soft)}
+    .tier--mid{--tier-bg: var(--sun); --tier-soft: var(--sun-soft)}
+    .tier--low{--tier-bg: var(--lilac); --tier-soft: var(--lilac-soft)}
+    .tier-banner{display: flex; align-items: center; gap: 9px; padding: 10px 12px 10px 10px; border: var(--border); border-radius: 17px; background: var(--tier-bg); box-shadow: 3px 3px 0 var(--ink); color: var(--ink)}
+    .tier-no{flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #FFFFFF; font-family: var(--font-display); font-size: 14px; line-height: 1}
+    .tier-banner h3{font-family: var(--font-display); font-size: 25px; font-weight: 400; line-height: 1.1; letter-spacing: 0.02em; white-space: nowrap}
+    .tier-count{flex: 0 0 auto; margin-left: auto; padding: 3px 8px; border: 1.5px solid var(--ink); border-radius: 999px; background: rgba(255, 255, 255, 0.48); font-size: 11px; font-weight: 800; line-height: 1.45; white-space: nowrap}
+    .tier-desc{margin: 9px 4px 0; font-size: 13px; font-weight: 500; line-height: 1.7; color: var(--muted); text-wrap: pretty}
+    .direction-list{display: flex; flex-direction: column; gap: 14px; margin-top: 12px}
+    .direction-card{padding: 15px 15px 14px; border: var(--border); border-radius: 22px; background: var(--white); box-shadow: 4px 4px 0 var(--ink)}
+    .direction-card--top{box-shadow: 5px 5px 0 var(--ink)}
+    .dir-head{display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px}
+    .dir-code{flex: 0 0 auto; display: inline-grid; place-items: center; min-width: 31px; height: 26px; padding: 0 7px; border: 1.6px solid var(--ink); border-radius: 9px; background: var(--tier-soft); font-family: var(--font-display); font-size: 13px; line-height: 1}
+    .dir-title{flex: 1 1 auto; font-size: 19px; font-weight: 800; line-height: 1.35; letter-spacing: 0.005em; color: var(--ink)}
+    .salary-tag{flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 4px 9px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.4; white-space: nowrap}
+    .salary-tag::before{content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.75}
+    .salary--sun{background: var(--sun)}
+    .salary--blue{background: var(--blue-soft)}
+    .salary--lilac{background: var(--lilac-soft)}
+    .salary--coral{background: var(--coral-soft)}
+    .salary--mint{background: var(--mint-soft)}
+    .dir-why{margin-top: 8px; font-size: 14px; font-weight: 500; line-height: 1.78; color: var(--ink-80); text-wrap: pretty}
+    .dir-jobs{margin-top: 11px; padding-top: 10px; border-top: 1.5px dashed rgba(23, 34, 77, 0.18)}
+    .jobs-label{font-size: 10.5px; font-weight: 800; line-height: 1.5; letter-spacing: 0.1em; color: var(--muted)}
+    .job-list{display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px}
+    .job-chip{display: inline-flex; align-items: center; padding: 4px 8px; border: 1.3px solid rgba(23, 34, 77, 0.14); border-radius: 8px; background: var(--paper-2); font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--ink-80); white-space: nowrap}
+    .next-step{position: relative; overflow: hidden; margin-top: 30px; padding: 19px 18px 18px; border: var(--border); border-radius: 24px; background: var(--blue); box-shadow: 5px 5px 0 var(--ink); color: #FFFFFF}
+    .next-step::after{content: ''; position: absolute; top: -48px; right: -48px; width: 124px; height: 124px; border: 2px solid rgba(255, 255, 255, 0.26); border-radius: 50%; pointer-events: none}
+    .next-step-mark{display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 10px; border: 1.8px solid var(--ink); border-radius: 11px; background: var(--sun); box-shadow: 2px 2px 0 var(--ink); color: var(--ink); transform: rotate(-6deg)}
+    .next-step-mark .spark-svg{width: 19px; height: 19px}
+    .next-step h2{position: relative; z-index: 1; font-family: var(--font-display); font-size: 25px; font-weight: 400; line-height: 1.25; letter-spacing: 0.01em}
+    .next-step p{position: relative; z-index: 1; margin-top: 7px; font-size: 14px; line-height: 1.78; color: rgba(255, 255, 255, 0.93); text-wrap: pretty}
+    .result-footer{margin-top: 26px; padding-bottom: 8px}
+    .disclaimer{display: flex; align-items: flex-start; gap: 9px; padding: 14px 14px; border: 1.6px solid rgba(23, 34, 77, 0.22); border-radius: 18px; background: var(--white)}
+    .disclaimer .ico{flex: 0 0 17px; width: 17px; height: 17px; margin-top: 2px; color: var(--coral-deep)}
+    .disclaimer p{font-size: 12px; line-height: 1.72; color: var(--muted); text-wrap: pretty}
+    .disclaimer strong{display: block; margin-bottom: 2px; font-size: 12.5px; font-weight: 800; color: var(--ink)}
+    .result-actions{display: flex; flex-direction: column; gap: 10px; margin-top: 16px}
+    .made-note{margin-top: 18px; font-family: var(--font-display); font-size: 15px; line-height: 1.6; letter-spacing: 0.02em; color: var(--muted); text-align: center}
+    @media (max-width: 359px){.topbar, .quiz-top{padding-right: 16px; padding-left: 16px}
+    .welcome-body, .result-body{padding-right: 16px; padding-left: 16px}
+    .quiz-progress{padding-right: 16px; padding-left: 16px}
+    .quiz-body{padding-right: 16px; padding-left: 16px}
+    .quiz-footer{padding-right: 16px; padding-left: 16px}
+    .question-card{padding: 18px 14px 16px}
+    .opt-text{font-size: 15.5px}
+    .signal-title{font-size: 18px}
+    .axis-swatch{flex-basis: 46px; width: 46px}
+    .btn{padding-right: 12px; padding-left: 12px; font-size: 15.5px}
+    .btn-prev{flex-basis: 36%}
+    .tier-jump a{gap: 3px; padding-right: 2px; padding-left: 2px; font-size: 11.5px}
+    .tier-jump a b{display: none}
+    }
+    @media (prefers-reduced-motion: reduce){html{scroll-behavior: auto}
+    *, *::before, *::after{animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important}
+    }
+  </style>
+</head>
+<body>
+  <main class="app" id="app"></main>
+  <noscript><div style="max-width:480px;margin:0 auto;padding:24px 20px;font-family:'PingFang SC','Microsoft YaHei',sans-serif;color:#17224D;background:#FFF9EC;text-align:center;"><p style="font-size:18px;font-weight:800;margin:0 0 8px;">需要开启 JavaScript 才能完成测试</p><p style="font-size:14px;line-height:1.7;margin:0;">请在浏览器设置中允许 JavaScript，然后刷新页面。</p></div></noscript>
+  <script>
+
+    const DIRECTIONS = {
+      tech: {"title":"技术研发类","salary":"收入上限较高","jobs":["前端开发工程师","后端开发工程师","移动端开发工程师","测试开发工程师","运维 / DevOps 工程师"]},
+      data: {"title":"数据研究类","salary":"收入整体中等","jobs":["数据分析师","商业分析师","用户研究员","数据运营","市场研究员"]},
+      design: {"title":"设计创意类","salary":"收入波动较大","jobs":["UI / 视觉设计师","交互设计师","品牌设计师","插画师","包装设计师"]},
+      writing: {"title":"文案内容类","salary":"收入起步偏低","jobs":["新媒体编辑","文案策划","品牌内容编辑","图书编辑","脚本策划"]},
+      education: {"title":"教育培训类","salary":"收入整体中等","jobs":["学科老师","课程设计","教研专员","学习规划师","兴趣课老师"]},
+      hr: {"title":"人力资源类","salary":"收入整体中等","jobs":["招聘专员","员工关系专员","培训与发展专员","薪酬绩效专员","HRBP 助理"]},
+      pm: {"title":"产品与项目类","salary":"收入波动较大","jobs":["产品经理","项目经理","项目助理","产品运营","项目协调专员"]},
+      operations: {"title":"商业运营类","salary":"收入受经验和城市影响大","jobs":["电商运营","产品运营","内容运营","用户运营","门店运营"]},
+      marketing: {"title":"市场品牌类","salary":"收入波动较大","jobs":["品牌策划","市场专员","媒介投放","公关传播","活动策划"]},
+      sales: {"title":"销售商务类","salary":"收入上限较高","jobs":["客户经理","商务拓展（BD）","大客户销售","渠道销售","售前顾问"]},
+      finance: {"title":"行政财务类","salary":"收入起步偏低","jobs":["行政专员","会计","财务分析","审计助理","出纳"]},
+      engineering: {"title":"工程实操类","salary":"收入受经验和城市影响大","jobs":["机械工程师","电气工程师","工艺工程师","设备工程师","质量工程师"]},
+      nature: {"title":"自然农林类","salary":"收入起步偏低","jobs":["园艺师","农业技术员","林业技术员","畜牧兽医助理","自然资源调查员"]},
+      healthcare: {"title":"医护服务类","salary":"收入整体中等","jobs":["临床护士","康复治疗师","医学检验技师","健康管理师","公共卫生专员"]},
+      care: {"title":"公益关怀类","salary":"收入起步偏低","jobs":["社工","公益项目专员","社区服务专员","青少年陪伴工作者","志愿者协调员"]},
+      art: {"title":"艺术文化类","salary":"收入波动较大","jobs":["策展助理","美术馆教育专员","演出制作","文化活动策划","艺术行政"]},
+      independent: {"title":"独立创作 / 自由职业","salary":"收入波动较大","jobs":["自由撰稿人","独立插画师","自媒体创作者","独立摄影师","手作主理人"]},
+    };
+    const QUESTION_BANK = [{"dim":"R","scene":"空闲时刻","q":"周末有空，你更想怎么打发时间？","options":[{"text":"动手组装、修理点东西，或打理院子里的花草工具","value":"R"},{"text":"查资料、写一段分析笔记，把一个问题想透","value":"I"}]},{"dim":"R","scene":"空闲时刻","q":"拿到一个新物件，你的第一反应是？","options":[{"text":"拆开看看结构、动手试用一下","value":"R"},{"text":"先读说明书和原理，弄明白它怎么运作","value":"I"}]},{"dim":"R","scene":"动手偏好","q":"下面哪件事更让你来劲？","options":[{"text":"把一台设备拆开、装好，让它重新跑起来","value":"R"},{"text":"调研一个方案的可行性，列出利弊再判断","value":"I"}]},{"dim":"R","scene":"户外偏好","q":"你更喜欢的假期是？","options":[{"text":"去户外爬山、露营、做实地劳作","value":"R"},{"text":"待在安静的地方看书、整理资料和思路","value":"C"}]},{"dim":"R","scene":"做事方式","q":"做一件东西时，你更享受？","options":[{"text":"照着图纸一步步把实物做出来","value":"R"},{"text":"先构思概念和创意，再自由发挥","value":"A"}]},{"dim":"R","scene":"工具使用","q":"面对一堆工具和零件，你通常？","options":[{"text":"很快能上手，知道哪个该用在哪","value":"R"},{"text":"先研究它们各自的功能和原理","value":"I"}]},{"dim":"R","scene":"任务类型","q":"日常工作里，你更愿意做？","options":[{"text":"需要动手操作、看得见实物产出的事","value":"R"},{"text":"需要与人沟通、协调推进的事","value":"E"}]},{"dim":"R","scene":"学习方式","q":"学一项新技能，你更舒服的方式是？","options":[{"text":"直接上手试做，边做边调整","value":"R"},{"text":"先把理论和概念理解清楚再动手","value":"I"}]},{"dim":"R","scene":"环境偏好","q":"哪种工作环境更让你安心？","options":[{"text":"有设备、材料和操作空间的实操场地","value":"R"},{"text":"安静、资料齐全、可以独立处理文书的工位","value":"C"}]},{"dim":"R","scene":"问题解决","q":"设备出了故障，你习惯先？","options":[{"text":"上手排查、动手试哪里出问题","value":"R"},{"text":"先分析故障原因，列可能的假设再验证","value":"I"}]},{"dim":"R","scene":"日常偏好","q":"搬家或布置房间，你更想？","options":[{"text":"亲自搬抬、组装、布置摆放","value":"R"},{"text":"先做预算清单和采购安排","value":"C"}]},{"dim":"R","scene":"合作偏好","q":"小组任务里，你更常承担？","options":[{"text":"负责实操、制作和现场执行的部分","value":"R"},{"text":"负责沟通对接、张罗大家配合的部分","value":"E"}]},{"dim":"R","scene":"兴趣偏好","q":"下面哪种内容更吸引你？","options":[{"text":"手工制作、机械拆解、户外实践类视频","value":"R"},{"text":"小说、绘画、音乐这类表达性内容","value":"A"}]},{"dim":"R","scene":"节奏偏好","q":"你更喜欢的一天是？","options":[{"text":"一直在动手做事，有具体成果摆在眼前","value":"R"},{"text":"按表格和流程核对、整理数据资料","value":"C"}]},{"dim":"R","scene":"任务偏好","q":"接到一个具体任务，你更愿意？","options":[{"text":"照着明确步骤把实物做出来","value":"R"},{"text":"自由发挥，做一个有创意的方案","value":"A"}]},{"dim":"R","scene":"能力偏好","q":"你更被哪种肯定打动？","options":[{"text":"手巧、靠谱，做出来的东西经得住用","value":"R"},{"text":"有条理、细心，资料和数据整理得清楚","value":"C"}]},{"dim":"R","scene":"社交偏好","q":"工作里你更习惯？","options":[{"text":"埋头把手上的操作做完","value":"R"},{"text":"主动和人交流、推动事情往前走","value":"E"}]},{"dim":"R","scene":"自然偏好","q":"你更喜欢和什么打交道？","options":[{"text":"动植物、土地、工具和实实在在的物件","value":"R"},{"text":"书本、概念和抽象的想法","value":"I"}]},{"dim":"R","scene":"任务节奏","q":"一份重复性的实操工作，你觉得？","options":[{"text":"熟练后做起来很踏实，能出稳定成果","value":"R"},{"text":"更想帮人、和团队一起解决人的问题","value":"S"}]},{"dim":"R","scene":"偏好选择","q":"下面哪种更像你？","options":[{"text":"喜欢看得见摸得着的成果","value":"R"},{"text":"喜欢想象和感受带来的表达空间","value":"A"}]},{"dim":"R","scene":"做事风格","q":"遇到复杂问题，你更倾向？","options":[{"text":"先动手试一个办法，看效果再调整","value":"R"},{"text":"先把相关的人安抚协调好，再推进","value":"S"}]},{"dim":"R","scene":"学习偏好","q":"学新东西时，你更信？","options":[{"text":"亲手做过一次留下的经验","value":"R"},{"text":"分析和推理得出的结论","value":"I"}]},{"dim":"I","scene":"信息接收","q":"刚接触一个全新领域，你通常先被什么吸引？","options":[{"text":"它背后的原理、规律和还没解开的问题","value":"I"},{"text":"它能怎么用、具体能做出什么实物","value":"R"}]},{"dim":"I","scene":"学习方式","q":"学新技能时，你更舒服？","options":[{"text":"先理解理论框架和逻辑，再慢慢融会贯通","value":"I"},{"text":"照着步骤一步步实操练习","value":"R"}]},{"dim":"I","scene":"问题解决","q":"遇到问题，你习惯先？","options":[{"text":"提出假设，再找证据逐一验证","value":"I"},{"text":"上手排查，直接动手试哪里出问题","value":"R"}]},{"dim":"I","scene":"信息来源","q":"做判断时，你更相信？","options":[{"text":"分析、数据和推理得出的结论","value":"I"},{"text":"亲身经历和眼前看到的事实","value":"R"}]},{"dim":"I","scene":"任务类型","q":"你更愿意做哪类事？","options":[{"text":"研究规律、从信息里找结论的分析工作","value":"I"},{"text":"需要对外沟通、说服和推进的工作","value":"E"}]},{"dim":"I","scene":"阅读偏好","q":"看书或刷内容，你更容易喜欢？","options":[{"text":"有观点、有论证、概念开放的深度内容","value":"I"},{"text":"步骤清楚、案例丰富的实操教程","value":"R"}]},{"dim":"I","scene":"工作方式","q":"你更享受哪种状态？","options":[{"text":"安静地专注研究、把一个问题想透","value":"I"},{"text":"在人群中交流、协调各方把事推动起来","value":"E"}]},{"dim":"I","scene":"观察习惯","q":"走进一个情境，你先注意？","options":[{"text":"背后的模式、原因和逻辑联系","value":"I"},{"text":"现场的物品、细节和可操作的部分","value":"R"}]},{"dim":"I","scene":"决策依据","q":"做选择时，你更依赖？","options":[{"text":"逻辑自洽和长期趋势判断","value":"I"},{"text":"现实条件和可验证的实际结果","value":"R"}]},{"dim":"I","scene":"任务偏好","q":"面对一堆资料，你更想？","options":[{"text":"整理数据、找出规律和异常","value":"I"},{"text":"按固定流程归档、核对录入信息","value":"C"}]},{"dim":"I","scene":"创意偏好","q":"接到创作任务，你更享受？","options":[{"text":"提出一个新颖的概念和设想","value":"I"},{"text":"把已有细节打磨成一个完成的实物","value":"R"}]},{"dim":"I","scene":"沟通偏好","q":"讨论问题时，你更舒服的方式是？","options":[{"text":"先独立想清楚，再把观点讲出来","value":"I"},{"text":"边说边和人碰撞，互相启发","value":"E"}]},{"dim":"I","scene":"价值偏好","q":"什么更容易让你有成就感？","options":[{"text":"找到一个规律、解开一个难题","value":"I"},{"text":"帮到具体的人，看到对方的状态变好","value":"S"}]},{"dim":"I","scene":"日常偏好","q":"空闲时你更常？","options":[{"text":"琢磨感兴趣的理论、看研究类内容","value":"I"},{"text":"动手做点手工、打理身边的物件","value":"R"}]},{"dim":"I","scene":"分析偏好","q":"面对模糊的新任务，你先做什么？","options":[{"text":"拆解它要解决什么问题，探索可能路径","value":"I"},{"text":"找类似案例、问清标准和交付要求","value":"R"}]},{"dim":"I","scene":"偏好选择","q":"你更被哪种内容吸引？","options":[{"text":"数据分析、理论研究类内容","value":"I"},{"text":"色彩、审美和自由表达类内容","value":"A"}]},{"dim":"I","scene":"合作角色","q":"小组里你更常扮演？","options":[{"text":"梳理逻辑、提供分析判断的人","value":"I"},{"text":"张罗沟通、推动大家配合的人","value":"E"}]},{"dim":"I","scene":"工作节奏","q":"你更能忍受哪种环境？","options":[{"text":"长时间独自钻研、节奏自主","value":"I"},{"text":"需要持续对接人、协调情绪和关系的环境","value":"S"}]},{"dim":"I","scene":"任务倾向","q":"你更愿意接哪种课题？","options":[{"text":"需要探究原因、得出结论的研究题","value":"I"},{"text":"需要按规范细致核对、归档的事务","value":"C"}]},{"dim":"I","scene":"兴趣偏好","q":"下面哪种更像你？","options":[{"text":"喜欢追问为什么、喜欢刨根问底","value":"I"},{"text":"喜欢把想法变成看得见的创意作品","value":"A"}]},{"dim":"I","scene":"判断方式","q":"评价一个方案好不好，你先看？","options":[{"text":"论证是否严谨、逻辑是否成立","value":"I"},{"text":"能不能落地、现实条件是否够","value":"R"}]},{"dim":"I","scene":"学习偏好","q":"你更容易记住？","options":[{"text":"概念、原理和抽象规律","value":"I"},{"text":"亲手操作留下的实际经验","value":"R"}]},{"dim":"A","scene":"创造性偏好","q":"接到一个可以自由发挥的任务，你更享受？","options":[{"text":"想出独特的创意，把想象变成作品","value":"A"},{"text":"照着明确步骤把实物做出来","value":"R"}]},{"dim":"A","scene":"表达偏好","q":"你更想通过什么表达自己？","options":[{"text":"文字、画面、音乐或设计这类创作","value":"A"},{"text":"数据、流程和规范的有序整理","value":"C"}]},{"dim":"A","scene":"工作方式","q":"你更喜欢的创作状态是？","options":[{"text":"保留自由发挥的空间，不想被流程框死","value":"A"},{"text":"按既定清单和节点一步步推进","value":"C"}]},{"dim":"A","scene":"审美偏好","q":"走进一个空间，你先注意？","options":[{"text":"色彩、氛围和整体美感","value":"A"},{"text":"物品位置、数字和流程是否整齐","value":"C"}]},{"dim":"A","scene":"任务偏好","q":"下面哪种工作更来电？","options":[{"text":"可以自由表达、设计和发挥想象的事","value":"A"},{"text":"需要对接客户、谈合作和拿结果的事","value":"E"}]},{"dim":"A","scene":"阅读偏好","q":"你更容易被哪类内容打动？","options":[{"text":"故事、诗歌、影像和有想象力的内容","value":"A"},{"text":"数据报表、逻辑论证类内容","value":"I"}]},{"dim":"A","scene":"兴趣偏好","q":"空闲时你更常？","options":[{"text":"画画、写东西、听歌或做审美相关的事","value":"A"},{"text":"研究理论、整理资料找规律","value":"I"}]},{"dim":"A","scene":"做事偏好","q":"做一件东西，你更在意？","options":[{"text":"它有没有独特的美感和表达感","value":"A"},{"text":"它是否结实、经得住实际使用","value":"R"}]},{"dim":"A","scene":"环境偏好","q":"哪种环境更让你有灵感？","options":[{"text":"有艺术氛围、可以自由创作的空间","value":"A"},{"text":"流程固定、规范清楚的标准化工位","value":"C"}]},{"dim":"A","scene":"合作偏好","q":"小组任务里你更想负责？","options":[{"text":"创意构思、视觉或内容表达的部分","value":"A"},{"text":"统筹进度、协调各方拿结果的部分","value":"E"}]},{"dim":"A","scene":"价值偏好","q":"什么更让你有满足感？","options":[{"text":"作品被人看见、能传递情绪和美","value":"A"},{"text":"把问题研究透、得出严谨结论","value":"I"}]},{"dim":"A","scene":"日常偏好","q":"你更喜欢的放松方式是？","options":[{"text":"看展、看演出、收集美的东西","value":"I"},{"text":"动手修理、打理身边的实物","value":"R"}]},{"dim":"A","scene":"方案偏好","q":"两个方案摆在面前，你先被哪个吸引？","options":[{"text":"有新意、有表现力的那个","value":"I"},{"text":"稳妥、可落地、现实条件清楚的那个","value":"R"}]},{"dim":"A","scene":"任务倾向","q":"你更愿意写哪种内容？","options":[{"text":"有情绪、有风格的表达性文字","value":"I"},{"text":"按模板核对、录入和归档的事务","value":"C"}]},{"dim":"A","scene":"人际偏好","q":"创作时你更需要？","options":[{"text":"保留独处和感受的空间","value":"I"},{"text":"和人频繁交流、互相碰撞灵感","value":"E"}]},{"dim":"A","scene":"偏好选择","q":"你更被哪种肯定打动？","options":[{"text":"有想法、有审美、表达有感染力","value":"I"},{"text":"细心稳妥、流程和数据整理得清楚","value":"C"}]},{"dim":"A","scene":"学习偏好","q":"学新东西时，你更信？","options":[{"text":"感受和想象带来的理解","value":"A"},{"text":"分析推理得出的结论","value":"I"}]},{"dim":"A","scene":"工作节奏","q":"你更能接受哪种节奏？","options":[{"text":"灵感来了集中创作，时间相对自由","value":"I"},{"text":"按固定流程持续核对、处理文书","value":"C"}]},{"dim":"A","scene":"偏好选择","q":"下面哪种更像你？","options":[{"text":"脑子里常有画面和点子冒出来","value":"I"},{"text":"更关心现实里能不能动手做成","value":"R"}]},{"dim":"A","scene":"沟通风格","q":"讨论时你更容易？","options":[{"text":"顺着感受和联想往下聊","value":"A"},{"text":"先厘清事实和逻辑再开口","value":"I"}]},{"dim":"A","scene":"任务类型","q":"你更愿意做？","options":[{"text":"设计、文案、策展这类表达型事务","value":"I"},{"text":"按规范细致核对数据、归档信息","value":"C"}]},{"dim":"A","scene":"兴趣方向","q":"你更向往哪种工作日常？","options":[{"text":"和创意、审美、文化创作打交道","value":"I"},{"text":"和工具、设备、实地操作打交道","value":"R"}]},{"dim":"S","scene":"团队角色","q":"小组卡在分歧上，你更容易先做什么？","options":[{"text":"先接住大家情绪，确认没人被忽略","value":"S"},{"text":"比较利弊，找出最能推进事情的方案","value":"E"}]},{"dim":"S","scene":"价值偏好","q":"什么最让你觉得工作有意义？","options":[{"text":"帮到具体的人，看到对方慢慢变好","value":"S"},{"text":"把一个技术问题分析透彻、得出结论","value":"I"}]},{"dim":"S","scene":"工作偏好","q":"你更愿意做哪类事？","options":[{"text":"教学、辅导、照顾和服务他人的工作","value":"S"},{"text":"独自钻研数据、设备或理论的工作","value":"I"}]},{"dim":"S","scene":"人际偏好","q":"工作里你更习惯？","options":[{"text":"主动关心人、留意谁需要帮助","value":"S"},{"text":"埋头把自己手上的实操任务做完","value":"R"}]},{"dim":"S","scene":"沟通方式","q":"朋友遇到困扰来找你，你更常先？","options":[{"text":"先理解他的感受，陪他聊一聊","value":"S"},{"text":"帮他列条件、分析利弊给判断","value":"E"}]},{"dim":"S","scene":"任务偏好","q":"下面哪种情境更让你投入？","options":[{"text":"带别人学会一件事、陪人成长","value":"S"},{"text":"按流程整理、核对和归档资料","value":"C"}]},{"dim":"S","scene":"环境偏好","q":"哪种氛围更让你舒服？","options":[{"text":"大家互相照应、有温度的团队","value":"S"},{"text":"安静、少打扰、可以独自钻研的环境","value":"I"}]},{"dim":"S","scene":"合作偏好","q":"小组里你更常扮演？","options":[{"text":"照顾氛围、协调大家关系的人","value":"I"},{"text":"定目标、推动结果和分工的人","value":"E"}]},{"dim":"S","scene":"决策倾向","q":"做决定时你更在意？","options":[{"text":"对相关的人有没有影响、是否安心","value":"I"},{"text":"投入产出和客观效率高低","value":"E"}]},{"dim":"S","scene":"日常偏好","q":"空闲时你更想？","options":[{"text":"约朋友聊聊、参与互助或志愿活动","value":"S"},{"text":"自己待着琢磨问题、研究感兴趣的内容","value":"I"}]},{"dim":"S","scene":"能力偏好","q":"你更被哪种肯定打动？","options":[{"text":"有耐心、会照顾人、让人觉得被理解","value":"I"},{"text":"有条理、数据和资料整理得清楚","value":"C"}]},{"dim":"S","scene":"任务倾向","q":"你更愿意接哪种事？","options":[{"text":"辅导、陪伴、沟通服务类事务","value":"I"},{"text":"需要独立动手操作设备的实操任务","value":"R"}]},{"dim":"S","scene":"阅读偏好","q":"你更容易被哪类内容打动？","options":[{"text":"讲人与人之间故事、成长与陪伴的内容","value":"S"},{"text":"讲原理、模型和数据分析的内容","value":"I"}]},{"dim":"S","scene":"冲突处理","q":"团队气氛紧张时，你会先？","options":[{"text":"安抚情绪、缓和大家的关系","value":"I"},{"text":"找出矛盾点，推动把问题解决掉","value":"E"}]},{"dim":"S","scene":"偏好选择","q":"下面哪种更像你？","options":[{"text":"容易留意到别人的情绪和需要","value":"I"},{"text":"更容易被工具和实物吸引","value":"R"}]},{"dim":"S","scene":"工作节奏","q":"你更能忍受哪种环境？","options":[{"text":"需要持续对接人、协调关系和情绪","value":"S"},{"text":"长时间独自面对数据、设备或模型","value":"I"}]},{"dim":"S","scene":"价值取向","q":"一份工作值不值，你更看？","options":[{"text":"能不能帮到人、有没有连接感","value":"S"},{"text":"逻辑是否严谨、成果是否客观成立","value":"I"}]},{"dim":"S","scene":"学习偏好","q":"学新东西时，你更舒服？","options":[{"text":"和人一起讨论、边交流边学会","value":"S"},{"text":"自己看资料、独立琢磨明白","value":"I"}]},{"dim":"S","scene":"任务类型","q":"你更愿意做？","options":[{"text":"培训、陪伴、客户服务这类助人事务","value":"I"},{"text":"需要按标准核对、录入和归档的文书","value":"C"}]},{"dim":"S","scene":"兴趣方向","q":"你更向往和什么打交道？","options":[{"text":"人、教育、关怀和服务","value":"I"},{"text":"工具、设备和实地操作","value":"R"}]},{"dim":"S","scene":"沟通风格","q":"讨论问题时，你更容易先考虑？","options":[{"text":"大家会不会不舒服、有没有被照顾到","value":"I"},{"text":"谁的判断更符合事实和逻辑","value":"E"}]},{"dim":"S","scene":"日常习惯","q":"看到别人有难处，你的第一反应是？","options":[{"text":"想上前问问、提供点帮助","value":"S"},{"text":"先观察、想清楚再决定怎么做","value":"I"}]},{"dim":"E","scene":"团队角色","q":"小组做事，你更常自然地站出来？","options":[{"text":"定目标、分分工，带着大家往前推","value":"E"},{"text":"先照顾大家情绪，把关系理顺","value":"S"}]},{"dim":"E","scene":"工作偏好","q":"你更愿意做哪类事？","options":[{"text":"说服、谈判、牵头项目和影响他人的工作","value":"E"},{"text":"安静地钻研问题、核对数据资料","value":"I"}]},{"dim":"E","scene":"能量来源","q":"哪种状态更让你有干劲？","options":[{"text":"在人群中交流、推进事情拿结果","value":"I"},{"text":"独处专注、把自己的事情做完","value":"R"}]},{"dim":"E","scene":"任务偏好","q":"下面哪种任务更来电？","options":[{"text":"谈合作、拓渠道、对外争取资源","value":"I"},{"text":"按规范细致核对、归档信息","value":"C"}]},{"dim":"E","scene":"决策风格","q":"做决定时你更习惯？","options":[{"text":"看目标和效率，尽快推进拍板","value":"I"},{"text":"先考虑对大家感受和关系的影响","value":"S"}]},{"dim":"E","scene":"合作偏好","q":"小组里你更想扮演？","options":[{"text":"牵头统筹、对结果负责的人","value":"I"},{"text":"提供创意和表达的人","value":"A"}]},{"dim":"E","scene":"环境偏好","q":"哪种环境更让你兴奋？","options":[{"text":"变化多、需要对外争取和博弈的场合","value":"I"},{"text":"流程固定、独立处理文书和数据的工位","value":"C"}]},{"dim":"E","scene":"价值偏好","q":"什么更让你有成就感？","options":[{"text":"拿下结果、影响局面、被人追随","value":"E"},{"text":"把问题研究透、得出严谨结论","value":"I"}]},{"dim":"E","scene":"沟通偏好","q":"讨论时你更舒服的方式是？","options":[{"text":"边说边推，当场把问题定下来","value":"E"},{"text":"先自己想清楚，再稳妥地表达","value":"I"}]},{"dim":"E","scene":"日常偏好","q":"空闲时你更想？","options":[{"text":"组局、聊合作、认识新朋友","value":"E"},{"text":"自己待着看书、研究感兴趣的理论","value":"I"}]},{"dim":"E","scene":"能力偏好","q":"你更被哪种肯定打动？","options":[{"text":"有号召力、会推进、能拿到结果","value":"I"},{"text":"细心稳妥、资料整理得井井有条","value":"C"}]},{"dim":"E","scene":"任务倾向","q":"你更愿意接哪种事？","options":[{"text":"销售、商务、项目统筹这类对外推进的事","value":"I"},{"text":"需要动手操作设备、做出实物的事","value":"R"}]},{"dim":"E","scene":"阅读偏好","q":"你更容易被哪类内容吸引？","options":[{"text":"商业案例、策略、说服和人脉故事","value":"E"},{"text":"纯理论研究、数据模型分析","value":"I"}]},{"dim":"E","scene":"冲突处理","q":"出现分歧，你更倾向？","options":[{"text":"直接摆利弊，推进大家做决定","value":"I"},{"text":"先安抚情绪，照顾每个人的感受","value":"S"}]},{"dim":"E","scene":"偏好选择","q":"下面哪种更像你？","options":[{"text":"喜欢主动争取、喜欢把事情做成","value":"I"},{"text":"更喜欢想象和自由表达的空间","value":"A"}]},{"dim":"E","scene":"工作节奏","q":"你更能忍受哪种节奏？","options":[{"text":"需要持续对接人、谈判和协调资源","value":"I"},{"text":"长时间独自处理标准化的文书事务","value":"C"}]},{"dim":"E","scene":"价值取向","q":"评价一份工作，你更看？","options":[{"text":"有没有挑战、能不能带来回报和掌控感","value":"I"},{"text":"能不能帮到人、有没有连接感","value":"S"}]},{"dim":"E","scene":"学习偏好","q":"学新东西时，你更习惯？","options":[{"text":"在实践和交流里边做边学","value":"E"},{"text":"先把理论和逻辑系统弄懂","value":"I"}]},{"dim":"E","scene":"任务类型","q":"你更愿意做？","options":[{"text":"策划活动、带队、对外拓展类事务","value":"E"},{"text":"需要安静钻研、反复核对数据的事务","value":"I"}]},{"dim":"E","scene":"兴趣方向","q":"你更向往和什么打交道？","options":[{"text":"人、市场、资源和合作博弈","value":"I"},{"text":"工具、设备和实地劳作","value":"R"}]},{"dim":"E","scene":"沟通风格","q":"你更容易先开口？","options":[{"text":"主动找话题、推进对话","value":"E"},{"text":"先听完、想明白再发言","value":"I"}]},{"dim":"E","scene":"日常习惯","q":"看到一个机会，你的第一反应是？","options":[{"text":"想怎么抓住它、争取下来","value":"E"},{"text":"先观察、分析它靠不靠谱","value":"I"}]},{"dim":"C","scene":"做事方式","q":"整理文件和资料时，你更倾向？","options":[{"text":"命名分类、按规则归档，方便查找","value":"C"},{"text":"先按当下感觉放，需要时再找","value":"R"}]},{"dim":"C","scene":"任务偏好","q":"日常工作里，你更愿意做？","options":[{"text":"流程清楚、需要细致核对和录入的数据事务","value":"C"},{"text":"需要自由发挥、创意表达的事","value":"A"}]},{"dim":"C","scene":"工作节奏","q":"你更喜欢哪种安排？","options":[{"text":"按清单和节点一步步把事做完","value":"I"},{"text":"保留弹性，跟着灵感和状态走","value":"A"}]},{"dim":"C","scene":"环境偏好","q":"哪种环境更让你安心？","options":[{"text":"规则明确、流程固定的标准化工位","value":"I"},{"text":"变化多、需要对外谈判和博弈的场合","value":"E"}]},{"dim":"C","scene":"细节关注","q":"整理资料时，你最在意？","options":[{"text":"有没有遗漏、数字和条目是否准确","value":"I"},{"text":"整体表达有没有新意和美感","value":"A"}]},{"dim":"C","scene":"学习偏好","q":"学新技能时，你更舒服？","options":[{"text":"照着步骤和模板，一步步熟练操作","value":"C"},{"text":"先理解原理和背后的理论框架","value":"I"}]},{"dim":"C","scene":"合作偏好","q":"小组里你更常承担？","options":[{"text":"把资料、进度和细节核对清楚的人","value":"I"},{"text":"牵头对外谈判、争取资源的人","value":"E"}]},{"dim":"C","scene":"决策依据","q":"做选择时，你更依赖？","options":[{"text":"已验证的规则、清单和过往经验","value":"I"},{"text":"直觉联想和未来可能性的想象","value":"A"}]},{"dim":"C","scene":"日常偏好","q":"空闲时你更想？","options":[{"text":"把桌面、账目或待办整理得有条理","value":"I"},{"text":"参与手工、户外实操这类活动","value":"R"}]},{"dim":"C","scene":"能力偏好","q":"你更被哪种肯定打动？","options":[{"text":"细心、有条理、交代的事稳妥落地","value":"I"},{"text":"有想法、有审美、表达有感染力","value":"A"}]},{"dim":"C","scene":"任务倾向","q":"你更愿意接哪种事？","options":[{"text":"数据录入、对账、归档和流程跟进","value":"I"},{"text":"需要动手实操设备、做出实物的任务","value":"R"}]},{"dim":"C","scene":"阅读偏好","q":"你更容易看进去？","options":[{"text":"步骤清楚、格式规范的说明和表格","value":"I"},{"text":"有情绪、有想象力的故事和创作","value":"A"}]},{"dim":"C","scene":"冲突处理","q":"出现分歧，你更倾向？","options":[{"text":"按规则和标准把责任厘清","value":"I"},{"text":"先安抚情绪，照顾大家的感受","value":"S"}]},{"dim":"C","scene":"偏好选择","q":"下面哪种更像你？","options":[{"text":"喜欢把事情安排得清楚有序","value":"I"},{"text":"更喜欢新鲜、不按套路的创意想法","value":"A"}]},{"dim":"C","scene":"工作节奏","q":"你更能忍受哪种环境？","options":[{"text":"长期按规范核对、处理标准化事务","value":"I"},{"text":"需要持续对接人、协调关系和情绪","value":"S"}]},{"dim":"C","scene":"价值取向","q":"一份工作值不值，你更看？","options":[{"text":"规范清晰、成果稳妥可控","value":"I"},{"text":"能不能发挥创意和表达自我","value":"A"}]},{"dim":"C","scene":"任务类型","q":"你更愿意做？","options":[{"text":"文书、数据、台账和流程跟进类事务","value":"C"},{"text":"研究规律、分析假设得出结论的课题","value":"I"}]},{"dim":"C","scene":"沟通风格","q":"讨论时你更习惯？","options":[{"text":"先核对事实和条目，再下结论","value":"I"},{"text":"顺着感受和联想自由发挥","value":"A"}]},{"dim":"C","scene":"日常习惯","q":"面对一堆待办，你通常？","options":[{"text":"列成清单，逐项打勾完成","value":"I"},{"text":"记在脑子里，边做边安排","value":"R"}]},{"dim":"C","scene":"兴趣方向","q":"你更向往和什么打交道？","options":[{"text":"数据、表格、流程和规范","value":"I"},{"text":"人和人之间的沟通与服务","value":"S"}]},{"dim":"C","scene":"学习偏好","q":"你更容易记住？","options":[{"text":"条目、流程和可套用的规则","value":"C"},{"text":"概念、原理和抽象规律","value":"I"}]},{"dim":"C","scene":"做事风格","q":"接到一个新任务，你第一步会？","options":[{"text":"拆成清楚的步骤和时间安排","value":"I"},{"text":"先收集信息，自由探索可能路径","value":"A"}]}];
+
+    (function () {
+      'use strict';
+      const app = document.getElementById('app');
+      if (!app) return;
+
+      const ICON = {
+        arrowRight: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>',
+        arrowLeft: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>',
+        arrowUp: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5v-15M6 10.5l6-6 6 6"/></svg>',
+        check: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>',
+        refresh: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.4 6.4M20 4.5v6.5h-6.5"/></svg>',
+        lock: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/></svg>',
+        info: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>',
+        spark: '<svg class="spark-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c.7 5.3 4.5 9.1 9.8 9.8-5.3.7-9.1 4.5-9.8 9.8-.7-5.3-4.5-9.1-9.8-9.8 5.3-.7 9.1-4.5 9.8-9.8Z"/></svg>'
+      };
+
+      /* ---------- 霍兰德六维 ---------- */
+      const SALARY_TONE = {"收入上限较高":"sun","收入整体中等":"blue","收入起步偏低":"lilac","收入波动较大":"coral","收入受经验和城市影响大":"mint"};
+      const DIM_ORDER = ['R', 'I', 'A', 'S', 'E', 'C'];
+      const DIMS = {
+        R: { label: '现实型', name: '动手实操', color: 'var(--coral)', soft: 'var(--coral-soft)', ink: 'var(--ink)', desc: '喜欢动手操作、工具机械和实地实操，看重看得见摸得着的成果。' },
+        I: { label: '研究型', name: '分析探究', color: 'var(--blue)', soft: 'var(--blue-soft)', ink: '#FFFFFF', desc: '喜欢观察分析、研究规律和推理探究，享受把问题想透的过程。' },
+        A: { label: '艺术型', name: '创意表达', color: 'var(--pink)', soft: 'var(--pink-soft)', ink: 'var(--ink)', desc: '看重想象、审美和自由表达，喜欢用作品传递情绪与个性。' },
+        S: { label: '社会型', name: '助人服务', color: 'var(--mint)', soft: 'var(--mint-soft)', ink: 'var(--ink)', desc: '愿意教学、辅导和照顾他人，在帮到具体的人时获得满足感。' },
+        E: { label: '企业型', name: '领导说服', color: 'var(--sun)', soft: 'var(--sun-soft)', ink: 'var(--ink)', desc: '喜欢沟通推进、说服协调，愿意牵头拿结果、影响他人。' },
+        C: { label: '常规型', name: '秩序数据', color: 'var(--lilac)', soft: 'var(--lilac-soft)', ink: 'var(--ink)', desc: '喜欢规范、流程和细节，愿意把数据、资料和事务整理得清楚有序。' }
+      };
+
+      /* ---------- 方向与霍兰德类型对应 ---------- */
+      const DIR_TRAIT = {
+        tech: ['R', 'I'],
+        engineering: ['R'],
+        nature: ['R'],
+        data: ['I', 'C'],
+        independent: ['A', 'I'],
+        design: ['A'],
+        writing: ['A'],
+        art: ['A'],
+        education: ['S'],
+        hr: ['S', 'E'],
+        care: ['S'],
+        healthcare: ['S', 'R'],
+        pm: ['E', 'S'],
+        operations: ['E', 'C'],
+        marketing: ['E', 'A'],
+        sales: ['E'],
+        finance: ['C']
+      };
+      const DIR_WHY = {
+        tech: '偏实操与钻研的技术工作，能让你在动手解决问题、持续积累作品时进入状态。',
+        engineering: '需要现场动手、设备实操和工艺把控的工程岗位，很贴合你偏实操的一面。',
+        nature: '和土地、动植物、自然资源打交道的实地工作，让你在具体劳作里获得踏实感。',
+        data: '从信息里找规律、核对分析的研究类工作，适合喜欢观察推理、看重依据的你。',
+        independent: '可以自主安排节奏、靠作品和专业吃饭的创作型工作，给你需要的自由空间。',
+        design: '需要审美、创意和视觉表达的设计类岗位，能让你的想象力和感受力发挥出来。',
+        writing: '用文字表达观察、情绪和观点的内容工作，适合有表达欲、愿意琢磨表达的你。',
+        art: '文化、策展和艺术制作类工作，能让你在审美和创意氛围里持续投入。',
+        education: '教学、辅导和陪人成长的岗位，会在你帮到具体的人时带来直接的意义感。',
+        hr: '协调人、照顾团队氛围的人力资源工作，适合喜欢沟通、留意他人需要的你。',
+        care: '公益、关怀和陪伴类工作，能让你的共情和助人意愿落到具体的人身上。',
+        healthcare: '需要耐心、照护和实操经验的医护健康岗位，既有规范流程也有与人连接的部分。',
+        pm: '牵头对齐需求、协调各方把项目推进落地的产品与项目岗位，适合喜欢统筹协调、推进落地的你。',
+        operations: '盯流程、跑数据、推进日常运营的岗位，需要条理也需要对外协调，容易让你觉得有意思、有投入感。',
+        marketing: '洞察人、讲好故事、策划传播的市场工作，能调动你的表达力和与人连接的敏感度。',
+        sales: '靠沟通说服、推进合作拿结果的商务岗位，适合喜欢主动争取、享受反馈的你。',
+        finance: '规则清晰、需要细致核对和流程跟进的行政财务岗位，能让你的条理和细心派上用场。'
+      };
+
+      const TIER_ORDER = ['top', 'mid', 'low'];
+      const TIER_META = {
+        top: { no: '01', name: '最适配', prefix: 'A', desc: '你的偏好和这些方向的日常状态比较合拍，更容易一投入就忘了时间。' },
+        mid: { no: '02', name: '中度适配', prefix: 'B', desc: '有感觉的部分不少，也可能会在某些环节犯困；先小步试试看。' },
+        low: { no: '03', name: '微弱适配', prefix: 'C', desc: '不是不能做，只是日常节奏未必最快让你来电；可以多留意其中某几个具体岗位。' }
+      };
+
+      const TEST_SIZE = 12;
+      const MIN_PER_DIM = Math.floor(TEST_SIZE / DIM_ORDER.length);
+
+      function shuffle(list) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      const state = {
+        screen: 'welcome',
+        index: 0,
+        questions: [],
+        answers: [],
+        used: new Set(),
+        dimCount: { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 }
+      };
+
+      /* ---------- helpers ---------- */
+      function esc(value) {
+        return String(value).replace(/[&<>"]/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+        });
+      }
+      function pad2(value) { return String(value).padStart(2, '0'); }
+      function scrollToTop(smooth) {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+      }
+      function brandHTML(small) {
+        return '<div class="brand' + (small ? ' brand--small' : '') + '">' +
+          '<span class="brand-mark" aria-hidden="true">' + ICON.spark + '</span>' +
+          '<span class="brand-name">职业兴趣实验室</span></div>';
+      }
+
+      function recomputeRunning() {
+        const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+        state.questions.forEach(function (q, i) {
+          const v = state.answers[i];
+          if (v && Object.prototype.hasOwnProperty.call(scores, v)) scores[v] += 1;
+        });
+        return scores;
+      }
+
+      /* 自适应：优先补足各维最低题量，其余选得分最接近（最不确定）的维度 */
+      function pickNextQuestion() {
+        const running = recomputeRunning();
+        let target = null;
+        DIM_ORDER.forEach(function (d) { if (!target && state.dimCount[d] < MIN_PER_DIM) target = d; });
+        if (!target) {
+          let bestGap = Infinity, bestCount = Infinity;
+          DIM_ORDER.forEach(function (d) {
+            const gap = Math.abs(running[d] - (TEST_SIZE - running[d]) / 2);
+            const cnt = state.dimCount[d];
+            if (gap < bestGap || (gap === bestGap && cnt < bestCount)) { bestGap = gap; bestCount = cnt; target = d; }
+          });
+        }
+        let pool = QUESTION_BANK.map(function (q, i) { return { q: q, i: i }; })
+          .filter(function (e) { return e.q.dim === target && !state.used.has(e.i); });
+        if (!pool.length) pool = QUESTION_BANK.map(function (q, i) { return { q: q, i: i }; })
+          .filter(function (e) { return !state.used.has(e.i); });
+        if (!pool.length) return;
+        const chosen = shuffle(pool)[0];
+        state.used.add(chosen.i);
+        state.dimCount[chosen.q.dim] += 1;
+        state.questions.push(chosen.q);
+      }
+
+      /* ---------- 计分与结果 ---------- */
+      function calcResult() {
+        const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+        state.questions.forEach(function (q, i) {
+          const v = state.answers[i];
+          if (v && Object.prototype.hasOwnProperty.call(scores, v)) scores[v] += 1;
+        });
+        // 前三高字母组成霍兰德代码，并列按 R>I>A>S>E>C 兜底
+        const ranked = DIM_ORDER.slice().sort(function (a, b) {
+          if (scores[b] !== scores[a]) return scores[b] - scores[a];
+          return DIM_ORDER.indexOf(a) - DIM_ORDER.indexOf(b);
+        });
+        const code = ranked.slice(0, 3).join('');
+        // 方向匹配分：code 第1/2/3位权重 3/2/1
+        const weight = [3, 2, 1];
+        const dirScores = Object.keys(DIRECTIONS).map(function (dirKey) {
+          const traits = DIR_TRAIT[dirKey] || [];
+          let s = 0;
+          code.split('').forEach(function (letter, idx) {
+            if (traits.indexOf(letter) !== -1) s += weight[idx];
+          });
+          return { dirKey: dirKey, score: s };
+        });
+        dirScores.sort(function (a, b) { return b.score - a.score; });
+        const top = dirScores.slice(0, 5).map(function (d) { return [d.dirKey, DIR_WHY[d.dirKey]]; });
+        const mid = dirScores.slice(5, 11).map(function (d) { return [d.dirKey, DIR_WHY[d.dirKey]]; });
+        const low = dirScores.slice(11, 17).map(function (d) { return [d.dirKey, DIR_WHY[d.dirKey]]; });
+        const fit = { top: top, mid: mid, low: low };
+        return { code: code, scores: scores, fit: fit, ranked: ranked };
+      }
+
+      /* ---------- welcome ---------- */
+      function renderWelcome() {
+        const previewRows = DIM_ORDER.map(function (d) {
+          const dim = DIMS[d];
+          return '<li style="--c:' + dim.color + ';--ci:' + dim.ink + '">' +
+            '<span class="axis-swatch" aria-hidden="true">' + d + '</span>' +
+            '<span class="axis-text"><b>' + dim.label + '</b><small>' + dim.name + '</small></span></li>';
+        }).join('');
+
+        app.innerHTML =
+          '<section class="screen screen--welcome" data-screen-label="欢迎页" aria-labelledby="welcome-title">' +
+            '<header class="topbar">' + brandHTML(false) + '<span class="top-tag">职业兴趣小测</span></header>' +
+            '<div class="welcome-body">' +
+              '<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>给正在找方向的你</p>' +
+              '<h1 class="hero-title" id="welcome-title" aria-label="测一测你会喜欢什么职业？">' +
+                '<span class="t-line t-small" aria-hidden="true">测一测</span>' +
+                '<span class="t-line t-big" aria-hidden="true">你会<span class="mark">喜欢</span></span>' +
+                '<span class="t-line t-big" aria-hidden="true">什么职业<span class="q-mark">？</span></span>' +
+                '<svg class="hero-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c.7 5.3 4.5 9.1 9.8 9.8-5.3.7-9.1 4.5-9.8 9.8-.7-5.3-4.5-9.1-9.8-9.8 5.3-.7 9.1-4.5 9.8-9.8Z"/></svg>' +
+              '</h1>' +
+              '<p class="lead">本测试基于霍兰德职业兴趣理论，帮你梳理更容易感兴趣、愿意投入的职业方向。结果只是兴趣偏好参考，不代表能力评定，也不构成职业承诺。</p>' +
+              '<ul class="facts" aria-label="测试信息">' +
+                '<li>12 道单选题</li><li>约 2 分钟</li><li>只看兴趣，不测能力</li>' +
+              '</ul>' +
+              '<div class="signal-wrap"><div class="signal-card">' +
+                '<span class="signal-tape" aria-hidden="true"></span>' +
+                '<div class="signal-head"><span class="signal-title">你会收集 6 组兴趣</span><span class="signal-flow">12→6→1</span></div>' +
+                '<ul class="axis-preview">' + previewRows + '</ul>' +
+                '<p class="signal-foot">12 个日常选择 <em aria-hidden="true">→</em> 6 类兴趣排序 <em aria-hidden="true">→</em> 1 份职业方向清单</p>' +
+              '</div></div>' +
+              '<button type="button" class="btn btn-primary btn-start" data-action="start">开始测一测 ' + ICON.arrowRight + '</button>' +
+              '<p class="privacy-note">' + ICON.lock + '<span>不用登录 · 不保存答案 · 刷新页面即清空</span></p>' +
+              '<aside class="scope-note" aria-label="测试范围说明"><span class="scope-mark" aria-hidden="true">' + ICON.spark + '</span>' +
+                '<p><strong>先说清楚：</strong>这不是能力测评，也不预测成功率。题目参考霍兰德职业兴趣六类型，只用来帮你找更容易觉得有意思、有投入感的工作内容与氛围。</p>' +
+              '</aside>' +
+            '</div>' +
+          '</section>';
+      }
+
+      /* ---------- quiz ---------- */
+      function renderQuiz(options) {
+        options = options || {};
+        const questions = state.questions;
+        const q = questions[state.index];
+        const dim = DIMS[q.dim];
+        const picked = state.answers[state.index];
+        const done = state.answers.filter(Boolean).length;
+        const isLast = state.index === TEST_SIZE - 1;
+
+        const segments = questions.map(function (item, idx) {
+          const classes = ['seg'];
+          if (state.answers[idx]) classes.push('is-done');
+          if (idx === state.index) classes.push('is-current');
+          return '<span class="' + classes.join(' ') + '" style="--c:' + DIMS[item.dim].color + ';--c-soft:' + DIMS[item.dim].soft + '"></span>';
+        }).join('');
+
+        const optionButtons = q.options.map(function (opt, idx) {
+          const selected = picked === opt.value;
+          return '<button type="button" class="option' + (selected ? ' is-selected' : '') + '" data-action="select" data-value="' + opt.value + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+            '<span class="opt-letter" aria-hidden="true">' + (idx === 0 ? 'A' : 'B') + '</span>' +
+            '<span class="opt-text">' + esc(opt.text) + '</span>' +
+            '<span class="opt-check" aria-hidden="true">' + ICON.check + '</span></button>';
+        }).join('');
+
+        app.innerHTML =
+          '<section class="screen screen--quiz" data-screen-label="答题页" aria-label="职业兴趣测试题目">' +
+            '<header class="quiz-top">' + brandHTML(true) + '<span class="top-tag">凭直觉选</span></header>' +
+            '<div class="quiz-progress"><div class="quiz-meta">' +
+              '<p class="q-index"><span>第</span><b>' + pad2(state.index + 1) + '</b><span>/ ' + pad2(TEST_SIZE) + ' 题</span></p>' +
+              '<span class="dim-chip" style="--c:' + dim.color + ';--c-soft:' + dim.soft + '">' + dim.label + '</span>' +
+            '</div>' +
+            '<div class="segments" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="' + TEST_SIZE + '" aria-valuenow="' + done + '" aria-valuetext="已完成 ' + done + ' 题，共 ' + TEST_SIZE + ' 题">' + segments + '</div></div>' +
+            '<div class="quiz-body"><article class="question-card" style="--c:' + dim.color + ';--c-soft:' + dim.soft + ';--c-ink:' + dim.ink + '">' +
+              '<div class="q-kicker"><span class="dot" aria-hidden="true"></span><span>' + esc(q.scene) + '</span><span class="q-sep" aria-hidden="true"></span><span class="q-hint">不用想太久</span></div>' +
+              '<h1 class="q-title" id="question-title" tabindex="-1">' + esc(q.q) + '</h1>' +
+              '<div class="options" role="group" aria-labelledby="question-title">' + optionButtons + '</div>' +
+            '</article>' +
+            '<p class="quiz-tip">' + ICON.spark + '<span>选你更常有的反应，不是选你觉得「应该」的答案。</span></p></div>' +
+            '<footer class="quiz-footer">' +
+              '<button type="button" class="btn btn-ghost btn-prev" data-action="prev"' + (state.index === 0 ? ' disabled' : '') + '>' + ICON.arrowLeft + ' 上一题</button>' +
+              '<button type="button" class="btn btn-primary btn-next" data-action="next"' + (picked ? '' : ' disabled') + '>' + (isLast ? '看看我的岗位清单' : '下一题') + ' ' + ICON.arrowRight + '</button>' +
+            '</footer>' +
+          '</section>';
+
+        if (options.focus) {
+          const heading = document.getElementById('question-title');
+          if (heading) heading.focus({ preventScroll: true });
+        }
+      }
+
+      function refreshProgress() {
+        const done = state.answers.filter(Boolean).length;
+        const bar = document.querySelector('.segments');
+        if (bar) {
+          bar.setAttribute('aria-valuenow', String(done));
+          bar.setAttribute('aria-valuetext', '已完成 ' + done + ' 题，共 ' + TEST_SIZE + ' 题');
+        }
+        document.querySelectorAll('.seg').forEach(function (seg, idx) {
+          seg.classList.toggle('is-done', Boolean(state.answers[idx]));
+          seg.classList.toggle('is-current', idx === state.index);
+        });
+      }
+
+      function selectOption(value) {
+        state.answers[state.index] = value;
+        document.querySelectorAll('.option').forEach(function (btn) {
+          const on = btn.dataset.value === value;
+          btn.classList.toggle('is-selected', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        const next = document.querySelector('[data-action="next"]');
+        if (next) next.disabled = false;
+        refreshProgress();
+      }
+
+      /* ---------- result ---------- */
+      function renderAxisRows(result) {
+        return DIM_ORDER.map(function (d) {
+          const dim = DIMS[d];
+          return '<div class="axis-row" style="--tint:' + dim.soft + ';--c:' + dim.color + ';--ci:' + dim.ink + '">' +
+            '<span class="axis-badge" aria-hidden="true">' + d + '</span>' +
+            '<div class="axis-copy"><div class="axis-top">' +
+              '<span class="axis-label">' + dim.label + '</span>' +
+              '<span class="axis-pole">· ' + dim.name + '</span>' +
+              '<span class="axis-count">' + result.scores[d] + ' 次选择</span>' +
+            '</div><p>' + esc(dim.desc) + '</p></div></div>';
+        }).join('');
+      }
+
+      function renderTier(tierKey, fit) {
+        const meta = TIER_META[tierKey];
+        const items = fit[tierKey];
+        const cards = items.map(function (entry, idx) {
+          const dir = DIRECTIONS[entry[0]];
+          const why = entry[1];
+          const salaryTone = SALARY_TONE[dir.salary];
+          const jobs = dir.jobs.map(function (job) { return '<li class="job-chip">' + esc(job) + '</li>'; }).join('');
+          return '<article class="direction-card' + (tierKey === 'top' ? ' direction-card--top' : '') + '">' +
+            '<div class="dir-head"><span class="dir-code" aria-hidden="true">' + meta.prefix + (idx + 1) + '</span>' +
+            '<h4 class="dir-title">' + esc(dir.title) + '</h4>' +
+            '<span class="salary-tag salary--' + salaryTone + '" aria-label="薪资概览：' + esc(dir.salary) + '">' + esc(dir.salary) + '</span></div>' +
+            '<p class="dir-why">' + esc(why) + '</p>' +
+            '<div class="dir-jobs"><p class="jobs-label">岗位例子</p><ul class="job-list">' + jobs + '</ul></div></article>';
+        }).join('');
+        return '<section class="tier tier--' + tierKey + '" id="tier-' + tierKey + '" aria-labelledby="tier-' + tierKey + '-title">' +
+          '<header class="tier-head"><div class="tier-banner"><span class="tier-no" aria-hidden="true">' + meta.no + '</span>' +
+          '<h3 id="tier-' + tierKey + '-title">' + meta.name + '</h3><span class="tier-count">' + items.length + ' 个方向</span></div>' +
+          '<p class="tier-desc">' + meta.desc + '</p></header><div class="direction-list">' + cards + '</div></section>';
+      }
+
+      function renderResult(options) {
+        options = options || {};
+        const result = calcResult();
+        const typeName = result.code.split('').map(function (d) { return DIMS[d].label; }).join(' · ');
+        const group = result.code.indexOf('E') !== -1 ? 'nt' : result.code.indexOf('S') !== -1 ? 'nf' : result.code.indexOf('C') !== -1 ? 'sj' : 'sp';
+
+        const tierLinks = TIER_ORDER.map(function (tierKey) {
+          const meta = TIER_META[tierKey];
+          return '<a class="jump-' + tierKey + '" href="#tier-' + tierKey + '"><b>' + meta.no + '</b> ' + meta.name + ' <span>' + result.fit[tierKey].length + '</span></a>';
+        }).join('');
+
+        app.innerHTML =
+          '<section class="screen screen--result" data-screen-label="结果页" aria-labelledby="result-title">' +
+            '<header class="topbar topbar--result">' + brandHTML(true) +
+              '<button type="button" class="text-btn" data-action="restart">' + ICON.refresh + ' 重新测试</button></header>' +
+            '<div class="result-body"><div class="result-intro">' +
+              '<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>你的兴趣信号已集齐</p>' +
+              '<p class="result-lead">先看看你更偏向哪类职业兴趣，再看看哪些方向更容易让你喜欢和投入。</p></div>' +
+            '<article class="result-card theme-' + group + '">' +
+              '<div class="result-cover"><div class="cover-top"><span class="cover-kicker">职业兴趣说明书</span><span class="cover-no">CODE ' + result.code + '</span></div>' +
+              '<div class="cover-main"><div class="cover-id">' +
+                '<h1 class="type-code" id="result-title" tabindex="-1">' + result.code + '</h1>' +
+                '<p class="type-name">' + esc(typeName) + '</p></div>' +
+                '<div class="cover-stamp" aria-hidden="true">' + ICON.spark + '<span>FIT<br>FOUND</span></div></div>' +
+              '<p class="type-tagline">这三类兴趣组合在一起，指向你更容易感兴趣、愿意投入的工作内容与氛围。</p></div>' +
+              '<div class="result-paper"><div class="axis-list">' + renderAxisRows(result) + '</div></div></article>' +
+            '<aside class="reading-note" aria-label="阅读提示"><p><b>怎么读这份清单？</b>下面这些不是「你只能做」的答案，而是更容易让你感兴趣、觉得来电的方向。每组越靠前，越可能让你有「这个有点像我」的感觉。</p></aside>' +
+            '<section class="career-section" aria-labelledby="career-title">' +
+              '<header class="career-head"><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>你的职业方向清单</p>' +
+              '<h2 id="career-title">哪些职业更容易让你感兴趣？<br>能让你喜欢、愿意投入？</h2>' +
+              '<p>从 17 个主流方向里，按你的兴趣排出贴合度。看看哪些描述让你有「被说中」的感觉。</p></header>' +
+              '<nav class="tier-jump" aria-label="适配分组快捷跳转">' + tierLinks + '</nav>' +
+              TIER_ORDER.map(function (k) { return renderTier(k, result.fit); }).join('') +
+            '</section>' +
+            '<section class="next-step" aria-labelledby="next-step-title"><span class="next-step-mark" aria-hidden="true">' + ICON.spark + '</span>' +
+              '<h2 id="next-step-title">先别急着下结论</h2>' +
+              '<p>挑 1～2 个最有感觉的方向，去试听一节课、做一个小项目，或者找从业者聊 15 分钟。真实的体验，比任何测试都更能告诉你答案。</p></section>' +
+            '<footer class="result-footer">' +
+              '<div class="disclaimer">' + ICON.info +
+                '<p><strong>关于薪资与结果</strong>薪资仅为行业常见区间的粗略参考，实际受城市、公司、经验、行业周期影响很大；本测试只反映职业兴趣偏好，不代表能力评定或职业承诺。</p></div>' +
+              '<div class="result-actions">' +
+                '<button type="button" class="btn btn-primary btn-block" data-action="restart">' + ICON.refresh + ' 重新测一次</button>' +
+                '<button type="button" class="btn btn-ghost btn-block" data-action="top">' + ICON.arrowUp + ' 回到顶部</button></div>' +
+              '<p class="made-note">兴趣不是标准答案，是一次次靠近自己的过程。</p></footer>' +
+            '</div></section>';
+
+        if (options.focus !== false) {
+          const heading = document.getElementById('result-title');
+          if (heading) heading.focus({ preventScroll: true });
+        }
+      }
+
+      /* ---------- flow ---------- */
+      function goNext() {
+        if (!state.answers[state.index]) return;
+        if (state.index + 1 < state.questions.length) {
+          state.index += 1; state.screen = 'quiz'; renderQuiz({ focus: true }); scrollToTop(false); return;
+        }
+        if (state.questions.length < TEST_SIZE) {
+          pickNextQuestion(); state.index += 1; state.screen = 'quiz'; renderQuiz({ focus: true }); scrollToTop(false); return;
+        }
+        state.screen = 'result'; renderResult(); scrollToTop(false);
+      }
+      function goPrev() {
+        if (state.index <= 0) return;
+        state.index -= 1; state.screen = 'quiz'; renderQuiz({ focus: true }); scrollToTop(false);
+      }
+      function startTest() {
+        state.questions = [];
+        state.answers = Array(TEST_SIZE).fill(null);
+        state.used = new Set();
+        state.dimCount = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+        state.index = 0;
+        pickNextQuestion();
+        state.screen = 'quiz'; renderQuiz({ focus: true }); scrollToTop(false);
+      }
+
+      app.addEventListener('click', function (event) {
+        const target = event.target.closest('[data-action]');
+        if (!target || target.disabled) return;
+        const action = target.dataset.action;
+        if (action === 'start') startTest();
+        else if (action === 'select') selectOption(target.dataset.value);
+        else if (action === 'next') goNext();
+        else if (action === 'prev') goPrev();
+        else if (action === 'restart') startTest();
+        else if (action === 'top') scrollToTop(true);
+      });
+
+      if (state.screen === 'quiz') renderQuiz({ focus: false });
+      else if (state.screen === 'result') renderResult({ focus: false });
+      else renderWelcome();
+    })();
+
+  </script>
+</body>
+</html>
